@@ -12,7 +12,7 @@ func main() {
 	var saldo int
 	var pilihan int
 
-	for {
+	for pilihan != 7 {
 		fmt.Println("\n==============================")
 		fmt.Println("    CATATAN PENGELUARAN")
 		fmt.Println("==============================")
@@ -32,22 +32,24 @@ func main() {
 
 			var uang int
 
-			fmt.Print("\nMasukkan saldo awal: Rp ")
-			fmt.Scan(&uang)
+			for uang < 50000 {
+				fmt.Print("\nMasukkan saldo awal: Rp ")
+				fmt.Scan(&uang)
 
-			if uang <= 50000 {
-				fmt.Println("Jumlah anda saldo kurang!")
-			} else {
-				saldo += uang
-				fmt.Println("Saldo berhasil ditambahkan!")
+				if uang < 50000 {
+					fmt.Println("Jumlah anda saldo kurang!")
+				}
 			}
+
+			saldo += uang
+			fmt.Println("Saldo berhasil ditambahkan!")
 
 		} else if pilihan == 2 {
 
 			if totalData >= 3 {
 				fmt.Println("Catatan sudah penuh!")
 			} else {
-				var n, k, t string
+				var n, k, t, b, h string
 				var j int
 
 				fmt.Println("\n=== TAMBAH PENGELUARAN ===")
@@ -62,7 +64,8 @@ func main() {
 				fmt.Scan(&j)
 
 				fmt.Print("Tanggal: ")
-				fmt.Scan(&t)
+				fmt.Scan(&t, &b, &h)
+				t = t + " " + b + " " + h
 
 				if j <= 0 {
 					fmt.Println("Jumlah pengeluaran tidak valid!")
@@ -219,7 +222,6 @@ func main() {
 						saldo += jumlah3
 					}
 
-					// geser data ke kiri
 					if nomor == 1 {
 						nama1 = nama2
 						kategori1 = kategori2
@@ -245,7 +247,6 @@ func main() {
 
 		} else if pilihan == 7 {
 			fmt.Println("Do not save what is left after spending, but spend what is left after saving")
-			return
 		} else {
 			fmt.Println("Pilihan tidak tersedia!")
 		}
