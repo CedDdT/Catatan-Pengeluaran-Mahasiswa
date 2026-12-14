@@ -37,7 +37,7 @@ func main() {
 				fmt.Scan(&uang)
 
 				if uang < 50000 {
-					fmt.Println("Jumlah anda saldo kurang!")
+					fmt.Println("Jumlah saldo anda kurang, Saldo minimal 50.000!")
 				}
 			}
 
